@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ALBD FASHION</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{
+      --primary:#d81b60;
+      --secondary:#ad1457;
+      --bg:#ffffff;
+      --card-bg:#fff0f6;
+      --text:#222;
+      --radius:16px;
+      --shadow:0 4px 12px rgba(216,27,96,0.2);
+      font-family:"Poppins", system-ui, sans-serif;
+    }
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      overflow-x:hidden;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+    }
+    .container{
+      max-width:420px;
+      margin:0 auto;
+      padding:14px;
+      position:relative;
+      flex-grow:1;
+    }
+    .page.active{
+        display:flex;
+        flex-direction:column;
+        flex-grow:1;
+    }
+    .top-bar {
+      display: none;
+    }
+
+    /* Fixed search bar */
+    .search-bar{
+      position:fixed;top:0;left:50%;transform:translateX(-50%);
+      width:100%;
+      max-width:420px;
+      background:var(--bg);
+      padding:8px 8px;
+      display:none; /* Default hidden */
+      gap:4px;
+      align-items:center;box-shadow:0 2px 6px rgba(0,0,0,0.15);z-index:100;
+      border-bottom:1px solid #eee;border-radius:0 0 16px 16px;
+    }
+    .search-bar.active{
+        display:flex;
+    }
+    /* Updated search bar input and button to be inside a flex container */
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      display: flex;
+    }
+    .search-bar input{
+      flex:1;
+      padding:9px 10px;
+      border-radius:999px;
+      border:2px solid var(--primary);
+      font-size:14px;
+      outline:none;
+      transition:.2s;
+    }
+    /* Styles for smaller search bar on category page */
+    .search-bar.category-page .search-wrapper {
+        flex: 1;
+    }
+    .search-bar.category-page input {
+        padding: 6px 10px; /* Smaller padding */
+        font-size: 13px;   /* Smaller font size */
+    }
+    .search-bar.category-page .search-btn {
+        padding: 0 12px;   /* Smaller padding for button */
+        font-size: 12px;   /* Smaller font size for button */
+    }
+
+
+    .search-bar input:focus{border-color:var(--secondary);box-shadow:0 0 6px rgba(216,27,96,.4);}
+    .search-bar .search-btn{
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      padding:7px 12px;
+      border-radius:12px;
+      font-weight:600;
+      box-shadow:var(--shadow);
+      font-size:13px;
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 999px;
+      padding: 0 14px;
+    }
+    /* Menubar button color update */
+    .search-bar .menu-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 44px;
+      height: 44px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .search-bar .back-btn {
+        background: none;
+        color: #555;
+        border: none;
+        font-size: 24px;
+        padding: 0 8px;
+        cursor: pointer;
+    }
+    .search-bar .menu-btn {
+      display: none;
+    }
+    .search-bar.home .menu-btn {
+        display: block;
+    }
+    .search-bar.home .back-btn {
+        display: none;
+    }
+    .search-wrapper input {
+        padding-right: 80px; /* Make space for the button */
+    }
+
+    /* Hero Section */
+    .hero{
+      background:linear-gradient(90deg,var(--secondary), var(--primary));
+      color:#fff;border-radius:var(--radius);padding:20px;
+      margin: 80px 0 18px;
+      box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;
+    }
+    .hero .txt{ flex:1; }
+    .hero h3{ margin:0 0 6px; font-size:18px; font-weight:600; }
+    .hero p{ margin:0; font-size:13px; opacity:.95; }
+
+    /* Icon Grid */
+    .icon-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0;}
+    .icon-card{
+      background:var(--card-bg);border-radius:var(--radius);
+      padding:12px 6px;text-align:center;box-shadow:var(--shadow);
+      display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s;
+    }
+    .icon-card:hover{ transform:translateY(-4px); }
+    .icon-circle{
+      width:54px;height:54px;border-radius:999px;background:var(--primary);color:#fff;
+      display:flex;align-items:center;justify-content:center;font-size:22px;
+      box-shadow:0 4px 10px rgba(216,27,96,0.25);
+    }
+    .icon-label{ font-size:12px; font-weight:500; color:var(--secondary); }
+
+    /* Sale strip */
+    .sale-strip{
+      background:linear-gradient(90deg,var(--primary), var(--secondary));
+      border-radius:var(--radius);padding:14px;display:flex;align-items:center;
+      justify-content:space-between;gap:10px;margin:20px 0;color:#fff;font-weight:600;
+      font-size:14px;box-shadow:var(--shadow);
+    }
+
+    /* Product List - Show two columns */
+    .product-list{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      padding-bottom:120px;
+    }
+    .product-card{
+      background:#fff;border-radius:var(--radius);
+      padding:12px;box-shadow:var(--shadow);transition:.2s;
+      position:relative;
+      cursor: pointer;
+    }
+    .product-card:hover{ transform:translateY(-4px); }
+    .product-card img{
+      width:100%;height:140px;object-fit:cover;border-radius:12px;margin-bottom:10px;
+    }
+    .product-card .price{font-weight:700;font-size:15px;color:var(--primary);}
+    .product-card .add-cart{
+      padding:8px 12px;
+      background:var(--primary);
+      color:#fff;
+      border:none;
+      border-radius:12px;
+      margin-top:6px;
+      width:100%;
+      text-align:center;
+      display:block;
+    }
+    .wishlist-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+    }
+    .wishlist-btn svg {
+        fill: #d81b60;
+    }
+
+    /* Bottom nav - made it permanent with fixed positioning */
+    .bottom-nav{
+      position:fixed;
+      bottom:0;
+      left:0;
+      right:0;
+      width:100%;
+      max-width:420px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      background:#fff;
+      box-shadow:0 -4px 10px rgba(0,0,0,0.1);
+      z-index:100;
+      border-top:1px solid #eee;
+    }
+    .nav-btn{
+      background:#fff;flex:1;border-radius:var(--radius);padding:10px 8px;
+      display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:var(--shadow);
+      pointer-events:auto;text-decoration:none;color:var(--primary);
+      font-size:12px;font-weight:600;transition:.2s;
+    }
+    .nav-btn.active{background:var(--primary);color:#fff;}
+    .nav-btn:active{ transform:scale(.95); }
+
+    /* Drawer */
+    .drawer{
+      position:fixed;top:0;bottom:0;left:0;width:280px;background:#fff;
+      box-shadow:0 4px 16px rgba(0,0,0,.3);
+      transform:translateX(-100%);transition:.3s;z-index:1000;
+    }
+    .drawer.open{transform:translateX(0);}
+    .drawer header{
+      padding:14px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center;
+      font-weight:600;color:var(--secondary);
+    }
+    .drawer ul{list-style:none;margin:0;padding:12px;}
+    .drawer li{margin-bottom:14px;}
+    .drawer a{text-decoration:none;color:var(--primary);font-weight:500;font-size:15px;}
+    .backdrop{
+      position:fixed;inset:0;background:rgba(0,0,0,.4);
+      opacity:0;pointer-events:none;transition:.3s;z-index:999;
+    }
+    .backdrop.open{opacity:1;pointer-events:auto;}
+
+    .page{display:none;}
+    .page.active{display:block;}
+
+    /* Order Form Specific Styles */
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #ccc;
+      border-radius: 0.375rem;
+      overflow: hidden;
+      width: 100px;
+    }
+    .quantity-control button {
+      background: #f0f0f0;
+      padding: 0.5rem;
+      cursor: pointer;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    .quantity-control span {
+      padding: 0.5rem;
+      font-weight: bold;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    /* Cart Table Styles */
+    #orderCartTable {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    #orderCartTable td {
+      padding: 10px 0;
+    }
+
+    #orderCartTable .cart-item-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    #orderCartTable .cart-item-info img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 4px;
+    }
+
+    #orderCartTable .cart-item-name {
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--text);
+    }
+
+    .remove-btn {
+        color: #ef4444;
+        cursor: pointer;
+    }
+
+    .table-row {
+      border-bottom: 1px solid #eee;
+    }
+    .table-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Order Summary Table Styles */
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .summary-table td {
+      padding: 5px 0;
+      text-align: right;
+    }
+    .summary-table .label {
+      text-align: left;
+      font-weight: 500;
+    }
+    .summary-table .total-row {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .summary-table .total-row .value {
+        color: #d81b60;
+    }
+
+    .cart-summary-table thead th, .cart-summary-table tbody td {
+      padding: 8px;
+    }
+    .cart-summary-table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .cart-summary-table thead {
+      background-color: #f3f4f6;
+    }
+    .cart-summary-table tr {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    /* New styles for the -/+ quantity control in the form */
+    .form-quantity-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid #ccc;
+      border-radius: 0.375rem;
+      overflow: hidden;
+      width: 100px;
+    }
+    .form-quantity-control button {
+      background: #f0f0f0;
+      padding: 0.5rem;
+      cursor: pointer;
+      border: none;
+      font-size: 1.25rem;
+      color: #000;
+    }
+    .form-quantity-control span {
+      padding: 0.5rem;
+      font-weight: bold;
+      flex-grow: 1;
+      text-align: center;
+    }
+
+    /* Styles for the info banner */
+    .info-banner {
+      position: relative;
+      background-color: #fefcbf;
+      border-bottom: 1px solid #fde68a;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .info-banner p {
+      flex-grow: 1;
+      color: #8a6a0c;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+    
+    /* Product image positioning */
+    .selected-product-info {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+    }
+
+    /* Styles for the new empty cart page */
+    .empty-cart {
+      text-align: center;
+      padding-top: 50px;
+    }
+    
+    /* Modal styles for product details */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .modal-content {
+      background-color: white;
+      padding: 24px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      max-height: 80vh;
+      overflow-y: auto;
+      position: relative;
+    }
+    .modal-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* Cart page specific styles from image */
+    .cart-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        border-bottom: 1px solid #eee;
+    }
+
+    .cart-item:last-child {
+        border-bottom: none;
+    }
+
+    .cart-item-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .cart-item-name {
+        font-weight: 600;
+        color: #222;
+        font-size: 16px;
+    }
+
+    .cart-item-price {
+        font-size: 14px;
+        color: #d81b60;
+    }
+
+    .quantity-control-cart {
+        display: flex;
+        align-items: center;
+        border: 1px solid #ccc;
+        border-radius: 0.375rem;
+        overflow: hidden;
+    }
+    .quantity-control-cart button {
+        background: #f0f0f0;
+        padding: 0.5rem;
+        cursor: pointer;
+        border: none;
+        font-size: 1.25rem;
+        color: var(--primary);
+    }
+    .quantity-control-cart span {
+        padding: 0 0.5rem;
+        font-weight: bold;
+    }
+
+    .remove-button {
+        background: none;
+        border: none;
+        color: #ef4444;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 12px;
+        margin-top: 8px;
+    }
+
+    .checkout-button {
+        width: 100%;
+        padding: 1rem;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: bold;
+        margin-top: 1rem;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    /* Wishlist item styles */
+    .wishlist-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        margin-bottom: 12px;
+        cursor: pointer;
+    }
+
+    .wishlist-item-left {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .wishlist-item-image {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .wishlist-item-name {
+        font-weight: 600;
+        color: #222;
+        font-size: 16px;
+    }
+    
+    .remove-wishlist-btn {
+        background: none;
+        border: none;
+        color: #ef4444;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    /* New styles for Account page */
+    .account-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        padding: 24px;
+        text-align: center;
+        margin-top: 24px;
+    }
+    .auth-form-container {
+        display: none;
+    }
+    .auth-form-container.active {
+        display: block;
+    }
+    .auth-form-container input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-bottom: 12px;
+        font-size: 16px;
+    }
+    .auth-form-container button {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        font-weight: bold;
+        color: white;
+        background: var(--primary);
+        transition: background-color 0.3s;
+    }
+    .auth-form-container button:hover {
+        background: var(--secondary);
+    }
+    .toggle-form-btn {
+        background: none;
+        color: var(--primary);
+        font-size: 14px;
+        margin-top: 10px;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    /* Order History Styles */
+    .order-history-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-bottom: 16px;
+        padding: 16px;
+        cursor: pointer;
+    }
+    .order-status {
+        font-weight: bold;
+        padding: 4px 12px;
+        border-radius: 999px;
+        color: white;
+        text-align: center;
+        font-size: 12px;
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+    .status-pending { background-color: #f59e0b; }
+    .status-processing { background-color: #3b82f6; }
+    .status-shipped { background-color: #10b981; }
+    .status-delivered { background-color: #059669; }
+    .status-cancelled { background-color: #ef4444; }
+    .order-item-list {
+        border-top: 1px solid #eee;
+        padding-top: 12px;
+    }
+    .ordered-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    .ordered-item-image {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    /* New styles for Order Details Page */
+    .order-details-page {
+      background-color: #f3f4f6;
+      display: none;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .order-details-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    /* Timeline styles */
+    .timeline {
+      position: relative;
+      margin-top: 24px;
+      padding-left: 20px;
+      
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 20px;
+      padding-bottom: 24px;
+    }
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+    .timeline-item:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      background: #ccc;
+      border-radius: 50%;
+      border: 2px solid white;
+      z-index: 10;
+    }
+    .timeline-item:after {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 4px;
+      width: 2px;
+      height: calc(100% - 10px);
+      background: #ccc;
+    }
+    .timeline-item:last-child:after {
+      display: none;
+    }
+    .timeline-item.active:before {
+        background: var(--primary);
+        box-shadow: 0 0 0 4px rgba(216,27,96,0.3);
+    }
+    .timeline-item.active .timeline-content {
+        color: var(--primary);
+        font-weight: bold;
+    }
+
+    /* New order summary table */
+    .order-summary-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 16px;
+    }
+    .order-summary-table th, .order-summary-table td {
+        padding: 8px;
+        text-align: left;
+    }
+    .order-summary-table th {
+        background: #f4f4f4;
+    }
+    .order-summary-table tr:nth-child(even) {
+        background: #fafafa;
+    }
+    .order-summary-table tr {
+        border-bottom: 1px solid #eee;
+    }
+    /* Updated product card styling */
+    .product-card {
+        position: relative;
+        background: #fff;
+        border-radius: 12px;
+        padding: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        transition: transform 0.2s ease-in-out;
+    }
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+    .product-card img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+    .product-card h3 {
+        font-weight: 600;
+        font-size: 15px;
+        margin: 0 0 4px;
+    }
+    .price-container {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .current-price {
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--primary);
+    }
+    .original-price {
+        font-size: 13px;
+        color: #999;
+        text-decoration: line-through;
+    }
+    .add-cart {
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        padding: 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        margin-top: 8px;
+        display: block;
+        width: 100%;
+        text-align: center;
+        cursor: pointer;
+    }
+    .wishlist-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        z-index: 10;
+        border: none;
+        cursor: pointer;
+    }
+    .wishlist-btn svg {
+        fill: #999;
+        transition: fill 0.2s ease-in-out;
+    }
+    .wishlist-btn.active svg {
+        fill: var(--primary);
+    }
+    .discount-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #d81b60;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 999px;
+        z-index: 10;
+    }
+  </style>
+</head>
+<body class="bg-gray-100">
+
+  <div id="search-bar" class="search-bar home">
+    <button id="openMenu" class="menu-btn">☰</button>
+    <button id="goBackBtn" class="back-btn"><-</button>
+    <div class="search-wrapper">
+      <input type="text" placeholder="পণ্য খুঁজুন..." id="searchInput" />
+      <button id="searchBtn" class="search-btn">খুঁজুন</button>
+    </div>
+  </div>
+
+  <div id="customer-software-page" class="page active">
+    <div class="container">
+      <div class="hero">
+        <div class="txt">
+          <h3>✨ স্পেশাল সেল</h3>
+          <p>সীমিত সময়ের জন্য এক্সক্লুসিভ অফার</p>
+        </div>
+        <img src="https://i.ibb.co/KzVgXn1L/1756628950770.png"
+             alt="Logo"
+             style="border-radius:50%; width:60px; height:60px; object-fit:cover; border:2px solid #fff;">
+      </div>
+
+      <div class="icon-grid">
+        <div class="icon-card"><div class="icon-circle">🛍️</div><div class="icon-label">Shop</div></div>
+        <div class="icon-card"><div class="icon-circle">🎁</div><div class="icon-label">Offers</div></div>
+        <div class="icon-card"><div class="icon-circle">🚚</div><div class="icon-label">Delivery</div></div>
+        <div class="icon-card"><div class="icon-circle">💳</div><div class="icon-label">Payment</div></div>
+      </div>
+
+      <div class="sale-strip">
+        <span>🔥 আজ রাত ৮টা থেকে শুরু — মেগা ডিসকাউন্ট</span>
+      </div>
+
+      <div class="product-list" id="product-list-home">
+        </div>
+    </div>
+
+    <div class="bottom-nav" id="bottom-nav">
+      <a class="nav-btn active" href="#home" id="nav-home"><div>🏠</div><div>হোম</div></a>
+      <a class="nav-btn" href="#products" id="nav-products"><div>📚</div><div>ক্যাটাগরি</div></a>
+      <a class="nav-btn" href="#cart" id="nav-cart">
+        <div>🛒</div>
+        <div style="position: relative;">
+            কার্ট
+            <span id="cart-count" style="position: absolute; top: -10px; right: -12px; background: red; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px; display: none;">0</span>
+        </div>
+      </a>
+      <a class="nav-btn" href="#account" id="nav-account"><div>👤</div><div>প্রোফাইল</div></a>
+    </div>
+
+    <div class="drawer" id="sideMenu">
+      <header>
+        <span>📖 মেনু</span>
+        <button id="menuClose">✖</button>
+      </header>
+      <ul>
+        <li><a href="#" data-page="customer-software-page">🏠 হোম</a></li>
+        <li><a href="#" data-page="page-products">🛍️ প্রোডাক্টস</a></li>
+        <li><a href="#" data-page="page-cart">🛒 কার্ট</a></li>
+        <li><a href="#" data-page="page-wishlist">❤️ Wishlist</a></li>
+        <li><a href="#" data-page="page-account">👤 একাউন্ট</a></li>
+        <li><a href="#" data-page="page-contact">📞 কন্টাক্ট</a></li>
+      </ul>
+    </div>
+    <div class="backdrop" id="menuBackdrop"></div>
+  </div>
+
+  <div id="page-products" class="page">
+    <div class="container mt-2">
+      <div class="page-header">
+        <h2 class="text-xl font-bold" style="color: var(--primary);">📚 সকল ক্যাটাগরি</h2>
+        <button id="close-products" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+      </div>
+      <p class="text-gray-600">এখানে আপনি আমাদের সকল পণ্য দেখতে পাবেন।</p>
+      <div class="product-list" id="product-list-category">
+      </div>
+    </div>
+  </div>
+
+  <div id="page-cart" class="page">
+    <div class="container">
+      <div id="cart-content">
+        <div class="page-header">
+            <h2 class="text-xl font-bold" style="color: var(--primary);">🛒 আপনার কার্ট</h2>
+            <button id="close-cart" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+        </div>
+        <div id="cart-items" style="border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: white;">
+        </div>
+        <div id="cart-summary" class="bg-white p-4 mt-4 rounded-xl shadow-md" style="display: none;">
+            <div class="flex justify-between font-bold text-lg mb-4">
+                <span>Subtotal</span>
+                <span>৳ <span id="cart-subtotal">0</span></span>
+            </div>
+            <button id="checkout-btn" class="w-full py-3 rounded-lg font-bold transition checkout-button">
+                অর্ডার করুন
+            </button>
+        </div>
+      </div>
+      <div id="empty-cart-message" class="empty-cart" style="display: none;">
+        <div class="page-header">
+            <h2 class="text-xl font-bold" style="color: var(--primary);">🛒 আপনার কার্ট</h2>
+            <button id="close-empty-cart" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+        </div>
+        <div class="text-center mt-8">
+            <h2 class="text-xl font-bold mb-4">আপনার কার্ট খালি</h2>
+            <p class="text-gray-600">পণ্য যুক্ত করতে হোম পেজে যান।</p>
+            <a href="#home" class="nav-btn active mx-auto mt-4 w-1/2" id="empty-cart-go-home">
+                <div>🏠</div>
+                <div>হোম পেজে যান</div>
+            </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div id="page-account" class="page">
+    <div class="container mt-2">
+      <div class="page-header">
+        <h2 class="text-xl font-bold" style="color: var(--primary);">👤 আপনার প্রোফাইল</h2>
+        <button id="close-account" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+      </div>
+
+      <div id="logged-in-state" style="display: none;">
+        <div class="account-card">
+          <img id="user-photo" class="mx-auto rounded-full w-24 h-24 mb-4" src="https://i.ibb.co/KzVgXn1L/1756628950770.png">
+          <h3 id="logged-in-user-name" class="font-bold text-lg mb-2"></h3>
+          <p id="logged-in-user-email" class="text-gray-600 mb-4"></p>
+          <button id="logout-btn" class="bg-red-600 text-white px-4 py-2 rounded">লগআউট</button>
+        </div>
+        
+        <div class="order-history-card">
+            <h3 class="text-xl font-bold mb-4 text-left" style="color: var(--primary);">আমার অর্ডারসমূহ</h3>
+            <div id="my-orders">
+                </div>
+            <div id="no-orders-message" class="text-center p-4 text-gray-500" style="display: none;">
+                <p>আপনি এখনো কোনো অর্ডার করেননি।</p>
+            </div>
+        </div>
+      </div>
+
+      <div id="logged-out-state" class="account-card">
+        <img class="mx-auto rounded-full w-24 h-24 mb-4" src="https://i.ibb.co/KzVgXn1L/1756628950770.png">
+        <h3 class="font-bold text-lg mb-2">স্বাগতম!</h3>
+        <p class="text-gray-600 mb-4">আমাদের সব দারুণ অফার পেতে এবং আপনার অর্ডারের ট্র্যাক রাখতে লগইন/রেজিস্টার করুন।</p>
+        <div id="auth-form-switcher">
+            <button id="show-login-btn" class="bg-blue-600 text-white px-4 py-2 rounded">লগইন</button>
+            <button id="show-register-btn" class="bg-green-600 text-white px-4 py-2 rounded">রেজিস্টার</button>
+        </div>
+        
+        <div id="register-form-container" class="auth-form-container">
+            <h3 class="text-xl font-bold mb-4 mt-6">রেজিস্টার</h3>
+            <input type="text" id="registerName" placeholder="আপনার নাম" class="w-full p-2 border rounded-md mb-3" />
+            <input type="email" id="registerEmail" placeholder="আপনার ইমেইল" class="w-full p-2 border rounded-md mb-3" />
+            <input type="password" id="registerPassword" placeholder="পাসওয়ার্ড" class="w-full p-2 border rounded-md mb-3" />
+            <button id="registerBtn" class="bg-blue-600 text-white py-2 rounded-md">রেজিস্টার</button>
+            <button id="back-to-login-btn" class="toggle-form-btn">আগের পেজে যান</button>
+        </div>
+
+        <div id="login-form-container" class="auth-form-container">
+            <h3 class="text-xl font-bold mb-4 mt-6">লগইন</h3>
+            <input type="email" id="loginEmail" placeholder="আপনার ইমেইল" class="w-full p-2 border rounded-md mb-3" />
+            <input type="password" id="loginPassword" placeholder="পাসওয়ার্ড" class="w-full p-2 border rounded-md mb-3" />
+            <button id="loginBtn" class="bg-blue-600 text-white py-2 rounded-md">লগইন</button>
+            <button id="back-to-welcome-btn" class="toggle-form-btn">আগের পেজে যান</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-wishlist" class="page">
+    <div class="container mt-2">
+      <div class="page-header">
+        <h2 class="text-xl font-bold" style="color: var(--primary);">❤️ আপনার Wishlist</h2>
+        <button id="close-wishlist" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+      </div>
+      <div id="wishlist-items">
+        </div>
+      <div id="empty-wishlist-message" class="text-center p-6 bg-white rounded-xl shadow-md" style="display:none;">
+        <p class="text-gray-600 mb-4">আপনার Wishlist খালি। পছন্দের পণ্য যুক্ত করুন।</p>
+        <a href="#home" class="nav-btn mx-auto w-1/2" id="back-to-home-from-wishlist">
+          <div>🏠</div>
+          <div>হোম পেজে যান</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-contact" class="page">
+    <div class="container mt-2">
+      <div class="page-header">
+        <h2 class="text-xl font-bold" style="color: var(--primary);">📞 আমাদের সাথে যোগাযোগ করুন</h2>
+        <button id="close-contact" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+      </div>
+      <div class="p-6 bg-white rounded-xl shadow-md">
+        <div class="mb-4">
+          <h3 class="font-bold text-lg mb-2">যোগাযোগের ঠিকানা:</h3>
+          <p>
+            <strong>মোবাইল:</strong> +৮৮০ ১৩২৬ ৪৪৫৪৫০<br>
+            <strong>ইমেইল:</strong> albd.fashion@gmail.com
+          </p>
+        </div>
+        <div class="space-y-4">
+          <input id="contactName" type="text" placeholder="আপনার নাম" class="w-full border p-2 rounded">
+          <input id="contactEmail" type="email" placeholder="আপনার ইমেইল" class="w-full border p-2 rounded">
+          <textarea id="contactMessage" rows="4" placeholder="আপনার বার্তা" class="w-full border p-2 rounded"></textarea>
+          <button id="sendContactBtn" class="w-full bg-blue-600 text-white py-2 rounded">বার্তা পাঠান</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="order-form-page" class="page">
+    <div class="container">
+      <div class="page-header">
+          <h2 class="text-xl font-bold" style="color: var(--primary);">অর্ডার করুন</h2>
+          <button id="close-order-form" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+      </div>
+      <div class="info-banner" style="margin-top: 14px;">
+        <p>
+          ℹ️ <span class="font-semibold">অর্ডার কনফার্ম করতে</span> আপনার
+          <span class="font-bold text-red-600">নাম</span>,
+          <span class="font-bold text-red-600">মোবাইল</span>,
+          <span class="font-bold text-red-600">জেলা</span>,
+          <span class="font-bold text-red-600">থানা</span> লিখে
+          <span class="font-semibold text-red-600">“অর্ডার কনফার্ম করুন”</span> বাটনে ক্লিক করুন।
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 p-4">
+        <div class="bg-white shadow-md rounded-xl p-6">
+          <h2 class="text-xl font-bold mb-4">🧑 কাস্টমার ইনফরমেশন</h2>
+
+          <label class="block mb-2">আপনার নাম *</label>
+          <input id="custName" type="text" class="w-full border p-2 rounded mb-4" placeholder="আপনার নাম *">
+
+          <label class="block mb-2">আপনার মোবাইল নম্বর *</label>
+          <input id="custPhone" type="text" class="w-full border p-2 rounded mb-4" placeholder="আপনার মোবাইল নম্বর *">
+
+          <label class="block mb-2">আপনার জেলা *</label>
+          <input id="districtInput" type="text" class="w-full border p-2 rounded mb-4" placeholder="আপনার জেলা *">
+
+          <label class="block mb-2">আপনার থানা *</label>
+          <input id="thanaInput" type="text" class="w-full border p-2 rounded mb-4" placeholder="আপনার থানা *">
+
+          <label class="block mb-2">আপনার সম্পূর্ণ ঠিকানা</label>
+          <textarea id="custAddress" class="w-full border p-2 rounded mb-4" placeholder="আপনার সম্পূর্ণ ঠিকানা"></textarea>
+          
+          <div class="flex items-center justify-between mb-4">
+              <div>
+                  <label class="block mb-2">পরিমাণ</label>
+                  <div class="form-quantity-control" style="display: none;">
+                      <button id="formDecreaseBtn">-</button>
+                      <span id="formQuantityValue">1</span>
+                      <button id="formIncreaseBtn">+</button>
+                  </div>
+              </div>
+              
+              <div id="selected-product-info" class="flex items-center" style="gap: 28px;">
+              </div>
+          </div>
+
+          <h3 class="text-lg font-semibold mb-2">ডেলিভারি চার্জ</h3>
+          <div class="space-y-2 mb-4">
+            <label class="flex items-center">
+              <input type="radio" name="delivery" value="outside" checked class="mr-2"> ঢাকার বাইরে 150 টাকা
+            </label>
+            <label class="flex items-center">
+              <input type="radio" name="delivery" value="inside" class="mr-2"> ঢাকার ভিতর 80 টাকা
+            </label>
+          </div>
+
+          <div class="text-right mb-4">
+            <div>Sub-Total: <span id="summary-subTotal">0</span> টাকা</div>
+            <div>Delivery: <span id="summary-deliveryCharge">150</span> টাকা</div>
+            <div class="text-lg font-bold border-t pt-2">Total Amount: <span id="summary-totalAmount">0</span> টাকা</div>
+          </div>
+
+          <button id="confirmOrder" class="w-full bg-red-600 text-white py-3 rounded-lg font-bold hover:bg-red-700 transition">
+            অর্ডার কনফার্ম করুন
+          </button>
+        </div>
+
+        <div class="bg-white shadow-md rounded-xl p-6">
+          <h2 class="text-xl font-bold mb-4">কার্ট সারাংশ</h2>
+          <table class="cart-summary-table text-sm border">
+            <thead>
+              <tr class="bg-gray-200">
+                <th class="p-2 text-left">Product</th>
+                <th class="p-2 text-center">Price</th>
+                <th class="p-2 text-center">Quantity</th>
+                <th class="p-2 text-right">Sub-Total</th>
+              </tr>
+            </thead>
+            <tbody id="cart-summary-body">
+              </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="productDetailsModal" class="modal-overlay">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      <img id="modalProductImage" src="" alt="Product Image" class="w-full rounded-lg mb-4">
+      <h2 id="modalProductName" class="text-2xl font-bold"></h2>
+      <p id="modalProductPrice" class="text-xl font-semibold text-gray-800 my-2"></p>
+      <p id="modalProductDiscount" class="text-sm text-gray-600"></p>
+      <p id="modalProductDescription" class="text-gray-700 mt-4"></p>
+    </div>
+  </div>
+
+  <div id="order-details-page" class="page">
+    <div class="container">
+        <div class="page-header">
+            <h2 class="text-xl font-bold" style="color: var(--primary);">অর্ডারের বিস্তারিত</h2>
+            <button id="close-order-details" class="text-gray-500 font-semibold text-sm" style="color: var(--primary);">Close</button>
+        </div>
+
+        <div id="order-details-content" class="order-details-card">
+            </div>
+    </div>
+  </div>
+  
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.10.0/firebase-app.js';
+    import { getDatabase, ref, onValue, push, set, update, query, orderByChild, equalTo } from 'https://www.gstatic.com/firebasejs/10.10.0/firebase-database.js';
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.10.0/firebase-auth.js';
+
+
+    // REPLACE WITH YOUR FIREBASE CONFIG
+    const firebaseConfig = {
+      apiKey: "AIzaSyA-puWEwiferkPDvjP3176r8i7sM2Tw74g",
+      authDomain: "albd-fashion.firebaseapp.com",
+      databaseURL: "https://albd-fashion-default-rtdb.firebaseio.com",
+      projectId: "albd-fashion",
+      storageBucket: "albd-fashion.firebasestorage.app",
+      messagingSenderId: "743279515978",
+      appId: "1:743279515978:web:1925ddf6f198d48b9709b3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+
+
+    const productListHome = document.getElementById("product-list-home");
+    const productListCategory = document.getElementById("product-list-category");
+    const summarySubTotalEl = document.getElementById("summary-subTotal");
+    const summaryDeliveryChargeEl = document.getElementById("summary-deliveryCharge");
+    const summaryTotalAmountEl = document.getElementById("summary-totalAmount");
+    const cartSummaryBodyEl = document.getElementById("cart-summary-body");
+    const deliveryRadios = document.querySelectorAll('input[name="delivery"]');
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const pages = document.querySelectorAll(".page");
+    const confirmOrderBtn = document.getElementById('confirmOrder');
+
+    // Search bar elements
+    const searchBar = document.getElementById('search-bar');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const openMenu = document.getElementById("openMenu");
+    const goBackBtn = document.getElementById("goBackBtn");
+
+
+    // Cart and UI elements
+    const cartCountEl = document.getElementById('cart-count');
+    const cartItemsEl = document.getElementById('cart-items');
+    const emptyCartMessage = document.getElementById('empty-cart-message');
+    const cartSummaryEl = document.getElementById('cart-summary');
+    const cartSubtotalEl = document.getElementById('cart-subtotal');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const cartContent = document.getElementById('cart-content');
+
+    // New Close Buttons
+    const closeProductsBtn = document.getElementById('close-products');
+    const closeWishlistBtn = document.getElementById('close-wishlist');
+    const closeAccountBtn = document.getElementById('close-account');
+    const closeContactBtn = document.getElementById('close-contact');
+    const closeCartBtn = document.getElementById('close-cart');
+    const closeEmptyCartBtn = document.getElementById('close-empty-cart');
+    const closeOrderFormBtn = document.getElementById('close-order-form');
+    const emptyCartGoHomeBtn = document.getElementById('empty-cart-go-home');
+    const closeOrderDetailsBtn = document.getElementById('close-order-details');
+
+    let products = [];
+    let cart = []; // কার্ট অ্যারে
+    let wishlist = []; // নতুন Wishlist অ্যারে
+    let subTotal = 0;
+    let deliveryCharge = 150;
+    let districts = {};
+    let currentPageId = 'customer-software-page';
+
+    // Modal elements
+    const modal = document.getElementById('productDetailsModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalProductName = document.getElementById('modalProductName');
+    const modalProductPrice = document.getElementById('modalProductPrice');
+    const modalProductDescription = document.getElementById('modalProductDescription');
+    const modalProductImage = document.getElementById('modalProductImage');
+    const modalProductDiscount = document.getElementById('modalProductDiscount');
+    
+    // Wishlist UI elements
+    const wishlistItemsEl = document.getElementById('wishlist-items');
+    const emptyWishlistMessage = document.getElementById('empty-wishlist-message');
+
+    // Account Page elements
+    const loggedInState = document.getElementById('logged-in-state');
+    const loggedOutState = document.getElementById('logged-out-state');
+    const loggedInUserName = document.getElementById('logged-in-user-name');
+    const loggedInUserEmail = document.getElementById('logged-in-user-email');
+    const logoutBtn = document.getElementById('logout-btn');
+    const myOrdersEl = document.getElementById('my-orders');
+    const noOrdersMessage = document.getElementById('no-orders-message');
+
+    const authFormSwitcher = document.getElementById('auth-form-switcher');
+    const registerFormContainer = document.getElementById('register-form-container');
+    const loginFormContainer = document.getElementById('login-form-container');
+    const showLoginBtn = document.getElementById('show-login-btn');
+    const showRegisterBtn = document.getElementById('show-register-btn');
+    const backToLoginBtn = document.getElementById('back-to-login-btn');
+    const backToWelcomeBtn = document.getElementById('back-to-welcome-btn');
+
+    const registerNameInput = document.getElementById('registerName');
+    const registerEmailInput = document.getElementById('registerEmail');
+    const registerPasswordInput = document.getElementById('registerPassword');
+    const registerBtn = document.getElementById('registerBtn');
+    const loginEmailInput = document.getElementById('loginEmail');
+    const loginPasswordInput = document.getElementById('loginPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    
+    // Order Details Page Elements
+    const orderDetailsContent = document.getElementById('order-details-content');
+
+    // Contact page elements
+    const contactNameInput = document.getElementById('contactName');
+    const contactEmailInput = document.getElementById('contactEmail');
+    const contactMessageInput = document.getElementById('contactMessage');
+    const sendContactBtn = document.getElementById('sendContactBtn');
+
+
+    // Firebase থেকে পণ্য লোড করা
+    onValue(ref(db, 'products'), (snapshot) => {
+      products = [];
+      if (snapshot.exists()) {
+        snapshot.forEach((childSnapshot) => {
+          products.push({ id: childSnapshot.key, ...childSnapshot.val() });
+        });
+      }
+      loadProducts(products, productListHome);
+      loadProducts(products, productListCategory);
+    });
+
+    function loadProducts(productArray, container) {
+      container.innerHTML = "";
+      if (productArray.length === 0) {
+        container.innerHTML = `<p class="text-center text-gray-500 mt-8">কোনো পণ্য খুঁজে পাওয়া যায়নি।</p>`;
+        return;
+      }
+      productArray.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.id = `product-${product.id}`;
+
+        const discountedPrice = product.discount ? (product.price - (product.price * product.discount / 100)).toFixed(2) : product.price;
+
+        const priceHtml = product.discount 
+            ? `<div class="price-container">
+                <span class="current-price">৳${discountedPrice}</span>
+                <span class="original-price">৳${product.price}</span>
+            </div>`
+            : `<div class="price-container">
+                <span class="current-price">৳${product.price}</span>
+            </div>`;
+
+        card.innerHTML = `
+          ${product.discount ? `<span class="discount-badge">-${product.discount}%</span>` : ''}
+          <button class="wishlist-btn" data-id="${product.id}">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+          </button>
+          <img src="${product.imageUrl}" alt="${product.name}" class="product-image">
+          <strong>${product.name}</strong>
+          ${priceHtml}
+          <button class="add-cart" data-id="${product.id}">Add to Cart</button>
+        `;
+
+        card.querySelector(".add-cart").addEventListener('click', (e) => {
+          e.stopPropagation();
+          const selectedProduct = products.find(p => p.id === e.target.dataset.id);
+          addToCart(selectedProduct);
+        });
+
+        card.querySelector(".product-image").addEventListener('click', (e) => {
+          e.stopPropagation(); 
+          const selectedProduct = products.find(p => p.id === product.id);
+          showProductDetails(selectedProduct);
+        });
+
+        const wishlistBtn = card.querySelector(".wishlist-btn");
+        const isInWishlist = wishlist.some(item => item.id === product.id);
+        if (isInWishlist) {
+            wishlistBtn.classList.add('active');
+        }
+
+        wishlistBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (wishlistBtn.classList.contains('active')) {
+              removeFromWishlist(product.id);
+              wishlistBtn.classList.remove('active');
+          } else {
+              addToWishlist(product);
+              wishlistBtn.classList.add('active');
+          }
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function showProductDetails(product) {
+      modalProductName.textContent = product.name;
+      modalProductPrice.innerHTML = `৳${product.price} ${product.discount ? `<span style="text-decoration: line-through; color: #999; font-size: 14px;">৳${product.price}</span>` : ''}`;
+
+      if (product.discount) {
+        const discountedPrice = (product.price - (product.price * product.discount / 100)).toFixed(2);
+        modalProductDiscount.innerHTML = `Discounted Price: ৳${discountedPrice} (${product.discount}%)`;
+      } else {
+        modalProductDiscount.textContent = '';
+      }
+
+      modalProductDescription.textContent = product.description || 'No description available.';
+      modalProductImage.src = product.imageUrl;
+      modal.style.display = 'flex';
+    }
+
+    modalCloseBtn.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.style.display = 'none';
+      }
+    });
+    
+    // Function to go to a product on the home page
+    function goToProductOnHomePage(productId) {
+      showPage('customer-software-page');
+      setTimeout(() => {
+        const productCard = document.getElementById(`product-${productId}`);
+        if (productCard) {
+          productCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }, 300); // Wait for page transition
+    }
+
+    // Wishlist functions
+    function addToWishlist(product) {
+        const existingItem = wishlist.find(item => item.id === product.id);
+        if (existingItem) {
+            return alert(`${product.name} Wishlist-এ আগেই আছে!`);
+        }
+        wishlist.push(product);
+        updateWishlistUI();
+        alert(`${product.name} Wishlist-এ যুক্ত হয়েছে!`);
+    }
+
+    function removeFromWishlist(productId) {
+        wishlist = wishlist.filter(item => item.id !== productId);
+        updateWishlistUI();
+    }
+
+    function updateWishlistUI() {
+        wishlistItemsEl.innerHTML = '';
+        if (wishlist.length === 0) {
+            emptyWishlistMessage.style.display = 'block';
+        } else {
+            emptyWishlistMessage.style.display = 'none';
+            wishlist.forEach(item => {
+                const wishlistCard = document.createElement('div');
+                wishlistCard.className = 'wishlist-item';
+                wishlistCard.dataset.id = item.id;
+                wishlistCard.innerHTML = `
+                    <div class="wishlist-item-left">
+                        <img src="${item.imageUrl}" alt="${item.name}" class="wishlist-item-image">
+                        <div>
+                            <p class="wishlist-item-name">${item.name}</p>
+                            <p class="wishlist-item-price">৳ ${item.price}</p>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="remove-wishlist-btn" data-id="${item.id}">Remove</button>
+                    </div>
+                `;
+                wishlistItemsEl.appendChild(wishlistCard);
+            });
+            document.querySelectorAll('.remove-wishlist-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Stop click from bubbling to parent
+                    const id = e.target.dataset.id;
+                    removeFromWishlist(id);
+                });
+            });
+            document.querySelectorAll('.wishlist-item').forEach(itemEl => {
+                itemEl.addEventListener('click', (e) => {
+                    const id = e.currentTarget.dataset.id;
+                    goToProductOnHomePage(id);
+                });
+            });
+        }
+    }
+
+    // Cart Functions
+    function addToCart(product) {
+      const existingItem = cart.find(item => item.id === product.id);
+      if (existingItem) {
+        existingItem.quantity++;
+      } else {
+        cart.push({ ...product, quantity: 1 });
+      }
+      updateCartUI();
+      alert(`${product.name} কার্টে যুক্ত হয়েছে!`);
+    }
+
+    function updateCartUI() {
+        cartItemsEl.innerHTML = '';
+        let total = 0;
+        let totalItems = 0;
+
+        if (cart.length === 0) {
+            emptyCartMessage.style.display = 'block';
+            cartContent.style.display = 'none';
+            cartCountEl.style.display = 'none';
+            return;
+        }
+
+        emptyCartMessage.style.display = 'none';
+        cartContent.style.display = 'block';
+        cartCountEl.style.display = 'inline-block';
+        cartSummaryEl.style.display = 'block';
+
+        cart.forEach(item => {
+            const priceToCalculate = item.discount ? (item.price - (item.price * item.discount / 100)) : item.price;
+            const itemSubtotal = priceToCalculate * item.quantity;
+            total += itemSubtotal;
+            totalItems += item.quantity;
+
+            const cartItemDiv = document.createElement('div');
+            cartItemDiv.className = 'cart-item';
+            cartItemDiv.innerHTML = `
+                <div class="cart-item-left">
+                    <img src="${item.imageUrl}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                    <div>
+                        <p class="cart-item-name">${item.name}</p>
+                        <p class="cart-item-price">৳ ${priceToCalculate.toFixed(2)}</p>
+                    </div>
+                </div>
+                <div class="flex flex-col items-end">
+                    <div class="quantity-control-cart mb-2">
+                        <button class="decrease-qty" data-id="${item.id}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="increase-qty" data-id="${item.id}">+</button>
+                    </div>
+                    <button class="remove-button" data-id="${item.id}">Remove</button>
+                </div>
+            `;
+            cartItemsEl.appendChild(cartItemDiv);
+        });
+
+        cartSubtotalEl.textContent = total.toFixed(2);
+        cartCountEl.textContent = totalItems;
+
+        document.querySelectorAll('.increase-qty').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = e.target.dataset.id;
+                const item = cart.find(i => i.id === id);
+                if (item) {
+                    item.quantity++;
+                    updateCartUI();
+                }
+            });
+        });
+
+        document.querySelectorAll('.decrease-qty').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = e.target.dataset.id;
+                const item = cart.find(i => i.id === id);
+                if (item && item.quantity > 1) {
+                    item.quantity--;
+                    updateCartUI();
+                }
+            });
+        });
+
+        document.querySelectorAll('.remove-button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = e.target.dataset.id;
+                cart = cart.filter(item => item.id !== id);
+                updateCartUI();
+            });
+        });
+    }
+
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) {
+        return alert('আপনার কার্ট খালি। অনুগ্রহ করে পণ্য যুক্ত করুন।');
+      }
+      updateOrderFormUI();
+      showPage('order-form-page');
+    });
+
+    // Navigation and Page Management
+    function showPage(pageId) {
+      currentPageId = pageId;
+      pages.forEach(p => p.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+
+      // Manage search bar visibility
+      if (pageId === 'customer-software-page') {
+        searchBar.classList.add('active', 'home');
+        searchBar.classList.remove('category-page'); 
+        bottomNav.style.display = 'flex';
+      } else if (pageId === 'page-products') {
+        searchBar.classList.add('active', 'category-page');
+        searchBar.classList.remove('home');
+        bottomNav.style.display = 'flex';
+      } else {
+        searchBar.classList.remove('active', 'home', 'category-page');
+        bottomNav.style.display = 'none';
+      }
+
+      if (pageId === 'page-cart') {
+        updateCartUI();
+      }
+      if (pageId === 'page-wishlist') {
+        updateWishlistUI();
+      }
+      if (pageId === 'page-account') {
+          if (auth.currentUser) {
+              loadMyOrders(auth.currentUser.uid);
+          } else {
+              myOrdersEl.innerHTML = ''; 
+              noOrdersMessage.style.display = 'none';
+          }
+      }
+      
+      // Fix: Load products again when navigating to home or products page
+      if (pageId === 'customer-software-page') {
+        loadProducts(products, productListHome);
+      } else if (pageId === 'page-products') {
+        loadProducts(products, productListCategory);
+      }
+
+      if (pageId === 'customer-software-page') {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      }
+
+      // Reset active nav button
+      navBtns.forEach(b => b.classList.remove('active'));
+      let activeNavButton = document.getElementById('nav-home');
+      if (pageId === 'page-products') activeNavButton = document.getElementById('nav-products');
+      if (pageId === 'page-cart') activeNavButton = document.getElementById('nav-cart');
+      if (pageId === 'page-account') activeNavButton = document.getElementById('nav-account');
+      if (activeNavButton) activeNavButton.classList.add('active');
+    }
+
+    navBtns.forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        const pageId = btn.id.replace("nav-", "page-");
+        if (pageId === "page-home") {
+          showPage("customer-software-page");
+        } else {
+          showPage(pageId);
+        }
+      });
+    });
+
+    // Close Button functionality
+    closeCartBtn.addEventListener('click', () => showPage('customer-software-page'));
+    closeEmptyCartBtn.addEventListener('click', () => showPage('customer-software-page'));
+    closeProductsBtn.addEventListener('click', () => showPage('customer-software-page'));
+    closeWishlistBtn.addEventListener('click', () => showPage('customer-software-page'));
+    closeAccountBtn.addEventListener('click', () => showPage('customer-software-page'));
+    closeContactBtn.addEventListener('click', () => showPage('customer-software-page'));
+    closeOrderFormBtn.addEventListener('click', () => showPage('customer-software-page'));
+    emptyCartGoHomeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage('customer-software-page');
+    });
+    document.getElementById('back-to-home-from-wishlist').addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage('customer-software-page');
+    });
+    closeOrderDetailsBtn.addEventListener('click', () => showPage('page-account'));
+
+
+    // Go back button for category page
+    goBackBtn.addEventListener('click', () => {
+        showPage('customer-software-page');
+    });
+
+    function updateOrderFormUI() {
+      cartSummaryBodyEl.innerHTML = "";
+      subTotal = 0;
+
+      if (cart.length === 0) {
+        // Handle empty cart scenario on order form
+      } else {
+        cart.forEach(item => {
+          const priceToCalculate = item.discount ? (item.price - (item.price * item.discount / 100)) : item.price;
+          const itemSubtotal = priceToCalculate * item.quantity;
+          subTotal += itemSubtotal;
+
+          const itemRow = document.createElement("tr");
+          itemRow.classList.add("border-b");
+          itemRow.innerHTML = `
+            <td class="p-2">${item.name}</td>
+            <td class="p-2 text-center">${priceToCalculate.toFixed(2)}</td>
+            <td class="p-2 text-center">${item.quantity}</td>
+            <td class="p-2 text-right">${itemSubtotal.toFixed(2)}</td>
+          `;
+          cartSummaryBodyEl.appendChild(itemRow);
+        });
+      }
+
+      summarySubTotalEl.textContent = subTotal.toFixed(2);
+      summaryDeliveryChargeEl.textContent = deliveryCharge;
+      summaryTotalAmountEl.textContent = (subTotal + deliveryCharge).toFixed(2);
+    }
+
+    deliveryRadios.forEach(radio => {
+      radio.addEventListener("change", () => {
+        if (radio.value === "inside") {
+          deliveryCharge = 80;
+        } else {
+          deliveryCharge = 150;
+        }
+        updateOrderFormUI();
+      });
+    });
+
+    confirmOrderBtn.addEventListener('click', async () => {
+      const custName = document.getElementById("custName").value.trim();
+      const custPhone = document.getElementById("custPhone").value.trim();
+      const district = document.getElementById("districtInput").value.trim();
+      const thana = document.getElementById("thanaInput").value.trim();
+      const custAddress = document.getElementById("custAddress").value.trim();
+      const delivery = document.querySelector('input[name="delivery"]:checked').value;
+      
+      const user = auth.currentUser;
+      if (!user) {
+          alert("অর্ডার করতে অনুগ্রহ করে লগইন করুন।");
+          return;
+      }
+
+      if (!custName || !custPhone || !district || !thana || !custAddress || cart.length === 0) {
+        return alert("অনুগ্রহ করে সব তথ্য পূরণ করুন এবং কার্টে পণ্য যোগ করুন।");
+      }
+
+      const newOrderRef = push(ref(db, 'orders'));
+      const orderId = newOrderRef.key;
+
+      const orderItems = cart.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        imageUrl: item.imageUrl,
+        quantity: item.quantity
+      }));
+
+      const orderData = {
+        orderId: orderId,
+        userId: user.uid, // Add user ID here
+        shippingName: custName,
+        phone: custPhone,
+        district: district,
+        thana: thana,
+        shippingAddress: custAddress,
+        deliveryMethod: delivery,
+        items: orderItems,
+        subTotal: subTotal,
+        deliveryCharge: deliveryCharge,
+        totalAmount: subTotal + deliveryCharge,
+        status: "Pending", // Set initial status
+        date: Date.now()
+      };
+
+      try {
+        await set(newOrderRef, orderData);
+        alert('আপনার অর্ডারটি সফলভাবে কনফার্ম করা হয়েছে! খুব শীঘ্রই আপনার সাথে যোগাযোগ করা হবে।');
+        document.getElementById("custName").value = '';
+        document.getElementById("custPhone").value = '';
+        document.getElementById("districtInput").value = '';
+        document.getElementById("thanaInput").value = '';
+        document.getElementById("custAddress").value = '';
+        cart = [];
+        updateCartUI();
+        showPage("customer-software-page");
+      } catch (error) {
+        alert('অর্ডার কনফার্ম করতে সমস্যা হয়েছে: ' + error.message);
+      }
+    });
+
+    // Search functionality
+    searchBtn.addEventListener('click', () => {
+      performSearch();
+    });
+
+    searchInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        performSearch();
+      }
+    });
+
+    function performSearch() {
+        const query = searchInput.value.toLowerCase().trim();
+        const filteredProducts = products.filter(product => {
+            const productName = product.name.toLowerCase();
+            const productDescription = product.description ? product.description.toLowerCase() : '';
+            return productName.includes(query) || productDescription.includes(query);
+        });
+
+        let containerToUpdate = productListHome;
+        if (currentPageId === 'page-products') {
+            containerToUpdate = productListCategory;
+        }
+
+        loadProducts(filteredProducts, containerToUpdate);
+    }
+
+    // Drawer and other UI elements
+    const sideMenu = document.getElementById("sideMenu");
+    const menuBackdrop = document.getElementById("menuBackdrop");
+    const menuClose = document.getElementById("menuClose");
+    const bottomNav = document.getElementById('bottom-nav');
+
+    function toggleMenu(open) {
+      if (open) {
+        sideMenu.classList.add("open");
+        menuBackdrop.classList.add("open");
+      } else {
+        sideMenu.classList.remove("open");
+        menuBackdrop.classList.remove("open");
+      }
+    }
+    openMenu.addEventListener("click", () => toggleMenu(true));
+    menuClose.addEventListener("click", () => toggleMenu(false));
+    menuBackdrop.addEventListener("click", () => toggleMenu(false));
+
+    document.querySelectorAll("#sideMenu a").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const targetPage = link.getAttribute("data-page");
+        if (targetPage) {
+          showPage(targetPage);
+        }
+        toggleMenu(false);
+      });
+    });
+
+    // Account Page Logic
+    function switchForm(formToShow) {
+        authFormSwitcher.style.display = 'none';
+        registerFormContainer.classList.remove('active');
+        loginFormContainer.classList.remove('active');
+        
+        if (formToShow === 'register') {
+            registerFormContainer.classList.add('active');
+        } else if (formToShow === 'login') {
+            loginFormContainer.classList.add('active');
+        } else {
+            authFormSwitcher.style.display = 'block';
+        }
+    }
+
+    showLoginBtn.addEventListener('click', () => switchForm('login'));
+    showRegisterBtn.addEventListener('click', () => switchForm('register'));
+    backToLoginBtn.addEventListener('click', () => switchForm('welcome'));
+    backToWelcomeBtn.addEventListener('click', () => switchForm('welcome'));
+
+    registerBtn.addEventListener('click', async () => {
+        const name = registerNameInput.value;
+        const email = registerEmailInput.value;
+        const password = registerPasswordInput.value;
+
+        try {
+            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            const user = userCredential.user;
+            await set(ref(db, `users/${user.uid}`), {
+                name: name,
+                email: email
+            });
+            alert('সফলভাবে রেজিস্টার করা হয়েছে!');
+        } catch (error) {
+            if (error.code === 'auth/email-already-in-use') {
+                alert('এই ইমেইল দিয়ে একটি অ্যাকাউন্ট আগেই খোলা আছে। অনুগ্রহ করে লগইন করুন।');
+            } else {
+                alert('রেজিস্ট্রেশন ব্যর্থ: ' + error.message);
+            }
+        }
+    });
+
+    loginBtn.addEventListener('click', async () => {
+        const email = loginEmailInput.value;
+        const password = loginPasswordInput.value;
+
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            alert('সফলভাবে লগইন করা হয়েছে!');
+        } catch (error) {
+            alert('লগইন ব্যর্থ: ' + error.message);
+        }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+        try {
+            await signOut(auth);
+            alert('সফলভাবে লগআউট করা হয়েছে।');
+        } catch (error) {
+            alert('লগআউট ব্যর্থ: ' + error.message);
+        }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            // User is signed in
+            loggedOutState.style.display = 'none';
+            loggedInState.style.display = 'block';
+
+            const userRef = ref(db, `users/${user.uid}`);
+            onValue(userRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    const userData = snapshot.val();
+                    loggedInUserName.textContent = `স্বাগতম, ${userData.name}!`;
+                    loggedInUserEmail.textContent = userData.email;
+                } else {
+                    loggedInUserName.textContent = `স্বাগতম, User!`;
+                    loggedInUserEmail.textContent = user.email;
+                }
+            }, {
+                onlyOnce: true
+            });
+            // Load orders for the logged-in user
+            loadMyOrders(user.uid);
+        } else {
+            // User is signed out
+            loggedInState.style.display = 'none';
+            loggedOutState.style.display = 'block';
+            switchForm('welcome');
+            myOrdersEl.innerHTML = ''; // Clear orders on logout
+            noOrdersMessage.style.display = 'none';
+        }
+    });
+
+    // New Function to load orders for a specific user
+    function loadMyOrders(userId) {
+        const ordersRef = ref(db, 'orders');
+        const userOrdersQuery = query(ordersRef, orderByChild('userId'), equalTo(userId));
+
+        onValue(userOrdersQuery, (snapshot) => {
+            myOrdersEl.innerHTML = '';
+            const orders = [];
+            snapshot.forEach(childSnapshot => {
+                orders.push({ id: childSnapshot.key, ...childSnapshot.val() });
+            });
+
+            if (orders.length === 0) {
+                noOrdersMessage.style.display = 'block';
+            } else {
+                noOrdersMessage.style.display = 'none';
+                orders.reverse().forEach(order => {
+                    const orderCard = document.createElement('div');
+                    orderCard.className = 'order-history-card';
+                    orderCard.dataset.orderId = order.orderId;
+                    
+                    const statusClass = `status-${order.status.toLowerCase()}`;
+                    
+                    const formattedDate = new Date(order.date).toLocaleDateString('bn-BD', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+
+                    orderCard.innerHTML = `
+                        <div class="flex justify-between items-center mb-2">
+                            <h4 class="font-bold text-lg">অর্ডার # ${order.orderId.substring(0, 8)}</h4>
+                            <span class="order-status ${statusClass}">${order.status}</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-2">${formattedDate}</p>
+                        <p class="font-semibold text-gray-700">মোট: ৳${order.totalAmount.toFixed(2)}</p>
+                        <div class="order-item-list mt-4">
+                            ${order.items.map(item => `
+                                <div class="ordered-item">
+                                    <img src="${item.imageUrl}" alt="${item.name}" class="ordered-item-image">
+                                    <div class="flex-1">
+                                        <p class="font-semibold text-sm">${item.name}</p>
+                                        <p class="text-xs text-gray-500">পরিমাণ: ${item.quantity}</p>
+                                    </div>
+                                    <p class="font-bold">৳${(item.price * item.quantity).toFixed(2)}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    myOrdersEl.appendChild(orderCard);
+                });
+
+                document.querySelectorAll('.order-history-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const orderId = e.currentTarget.dataset.orderId;
+                        showOrderDetails(orderId);
+                    });
+                });
+            }
+        });
+    }
+
+    // Function to show order details
+    function showOrderDetails(orderId) {
+        const ordersRef = ref(db, `orders/${orderId}`);
+        onValue(ordersRef, (snapshot) => {
+            const order = snapshot.val();
+            if (order) {
+                orderDetailsContent.innerHTML = ''; // Clear previous content
+
+                const statusDescriptions = {
+                    'Pending': 'আপনার অর্ডারটি প্রক্রিয়া করার জন্য অপেক্ষায় আছে।',
+                    'Processing': 'আপনার অর্ডারটি প্রস্তুত করা হচ্ছে।',
+                    'Shipped': 'আপনার অর্ডারটি ডেলিভারির জন্য পাঠানো হয়েছে।',
+                    'Delivered': 'আপনার অর্ডারটি সফলভাবে ডেলিভারি হয়েছে।',
+                    'Cancelled': 'আপনার অর্ডারটি বাতিল করা হয়েছে।'
+                };
+                
+                const timelineStates = ['Pending', 'Processing', 'Shipped', 'Delivered'];
+                const currentStatusIndex = timelineStates.indexOf(order.status);
+
+                const timelineHtml = `
+                    <div class="timeline">
+                        ${timelineStates.map((status, index) => `
+                            <div class="timeline-item ${index <= currentStatusIndex ? 'active' : ''}">
+                                <div class="timeline-content">${status}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+                const contentHtml = `
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold" style="color: var(--primary);">অর্ডার # ${order.orderId.substring(0, 8)}</h3>
+                        <span class="order-status status-${order.status.toLowerCase()}">${order.status}</span>
+                    </div>
+
+                    ${timelineHtml}
+
+                    <div class="text-center mt-4 p-2 rounded-md font-semibold text-gray-700">
+                        ${statusDescriptions[order.status] || ''}
+                    </div>
+
+                    <div class="mt-4 border-t pt-4">
+                        <h4 class="font-bold text-lg mb-2">পণ্যের তালিকা</h4>
+                        <table class="order-summary-table">
+                            <thead>
+                                <tr>
+                                    <th>পণ্য</th>
+                                    <th>পরিমাণ</th>
+                                    <th>মোট</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${order.items.map(item => `
+                                    <tr>
+                                        <td>
+                                            <div class="flex items-center gap-2">
+                                                <img src="${item.imageUrl}" alt="${item.name}" class="w-10 h-10 object-cover rounded">
+                                                <span>${item.name}</span>
+                                            </div>
+                                        </td>
+                                        <td>${item.quantity}</td>
+                                        <td>৳${(item.price * item.quantity).toFixed(2)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="mt-4 border-t pt-4">
+                        <h4 class="font-bold text-lg mb-2">যোগাযোগ ও ঠিকানা</h4>
+                        <p class="text-sm"><strong>নাম:</strong> ${order.shippingName}</p>
+                        <p class="text-sm"><strong>মোবাইল:</strong> ${order.phone}</p>
+                        <p class="text-sm"><strong>ঠিকানা:</strong> ${order.shippingAddress}, থানা: ${order.thana}, জেলা: ${order.district}</p>
+                    </div>
+
+                    <div class="mt-4 border-t pt-4">
+                        <h4 class="font-bold text-lg mb-2">মূল্য সারাংশ</h4>
+                        <p class="text-sm flex justify-between"><span>Sub-Total:</span> <span>৳${order.subTotal.toFixed(2)}</span></p>
+                        <p class="text-sm flex justify-between"><span>ডেলিভারি চার্জ:</span> <span>৳${order.deliveryCharge.toFixed(2)}</span></p>
+                        <p class="text-lg font-bold flex justify-between mt-2"><span>মোট বিল:</span> <span>৳${order.totalAmount.toFixed(2)}</span></p>
+                    </div>
+                `;
+                orderDetailsContent.innerHTML = contentHtml;
+                showPage('order-details-page');
+
+            } else {
+             
+            }
+        }, {
+            onlyOnce: true
+        });
+    }
+
+
+    // New: Contact Form Submission Logic
+    sendContactBtn.addEventListener('click', async () => {
+      const name = contactNameInput.value.trim();
+      const email = contactEmailInput.value.trim();
+      const message = contactMessageInput.value.trim();
+
+      if (!name || !email || !message) {
+        alert("অনুগ্রহ করে সব তথ্য পূরণ করুন।");
+        return;
+      }
+      
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+          alert("অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন।");
+          return;
+      }
+
+      try {
+        await push(ref(db, 'contactMessages'), {
+          name: name,
+          email: email,
+          message: message,
+          timestamp: Date.now()
+        });
+        alert("আপনার বার্তা সফলভাবে পাঠানো হয়েছে! খুব শীঘ্রই আমরা আপনার সাথে যোগাযোগ করব।");
+        contactNameInput.value = '';
+        contactEmailInput.value = '';
+        contactMessageInput.value = '';
+      } catch (error) {
+        alert("বার্তা পাঠাতে সমস্যা হয়েছে: " + error.message);
+      }
+    });
+
+    // Initial calls
+    showPage("customer-software-page");
+    loadProducts(products, productListHome);
+    updateCartUI();
+  </script>
+</body>
+</html>
